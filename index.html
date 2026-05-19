@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Affeder misin?</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  radial-gradient(circle at top left,#ffdce8 0%,transparent 30%),
+  radial-gradient(circle at bottom right,#dbeafe 0%,transparent 35%),
+  linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);
+}
+
+.bg-blur{
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.45;
+}
+
+.blur1{
+  background:#ff8fb1;
+  top:-120px;
+  left:-100px;
+}
+
+.blur2{
+  background:#93c5fd;
+  bottom:-140px;
+  right:-120px;
+}
+
+.card{
+  width:92%;
+  max-width:390px;
+
+  background:rgba(255,255,255,.55);
+
+  border:1px solid rgba(255,255,255,.45);
+
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+
+  border-radius:38px;
+
+  padding:38px 26px;
+
+  text-align:center;
+
+  box-shadow:
+  0 10px 40px rgba(15,23,42,.08),
+  inset 0 1px 0 rgba(255,255,255,.7);
+
+  position:relative;
+  z-index:2;
+}
+
+.emoji{
+  font-size:72px;
+  margin-bottom:12px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-8px);
+  }
+}
+
+h1{
+  font-size:34px;
+  font-weight:700;
+  letter-spacing:-1.2px;
+  color:#111827;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:17px;
+  line-height:1.5;
+  color:#6b7280;
+  margin-bottom:34px;
+}
+
+.buttons{
+  position:relative;
+  height:130px;
+}
+
+button{
+  border:none;
+  outline:none;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+#yesBtn{
+  background:#ff2d55;
+  color:white;
+
+  padding:16px 34px;
+
+  border-radius:999px;
+
+  font-size:17px;
+  font-weight:600;
+
+  box-shadow:
+  0 8px 20px rgba(255,45,85,.28);
+
+  position:relative;
+  z-index:2;
+}
+
+#yesBtn:active{
+  transform:scale(.96);
+}
+
+#noBtn{
+  background:rgba(255,255,255,.7);
+
+  border:1px solid rgba(0,0,0,.06);
+
+  color:#6b7280;
+
+  padding:13px 28px;
+
+  border-radius:999px;
+
+  font-size:15px;
+  font-weight:600;
+
+  position:absolute;
+
+  left:50%;
+  top:78px;
+
+  transform:translateX(-50%);
+
+  backdrop-filter:blur(10px);
+}
+
+.hearts{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  bottom:-30px;
+  font-size:22px;
+  animation:rise linear forwards;
+  opacity:.8;
+}
+
+@keyframes rise{
+  to{
+    transform:translateY(-120vh) rotate(20deg);
+    opacity:0;
+  }
+}
+
+.success{
+  animation:pop .5s cubic-bezier(.2,1.4,.4,1);
+}
+
+@keyframes pop{
+  0%{
+    transform:scale(.7);
+    opacity:0;
+  }
+  100%{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card" id="card">
+
+<div class="emoji">🥺</div>
+
+<h1>Affeder misin?</h1>
+
+<p>
+Seni kırdığım için gerçekten üzgünüm.
+</p>
+
+<div class="buttons">
+
+<button id="yesBtn">
+Affediyorum 💖
+</button>
+
+<button id="noBtn">
+Hayır
+</button>
+
+</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const card = document.getElementById("card");
+const hearts = document.getElementById("hearts");
+
+let scale = 1;
+
+const texts = [
+"Hayır",
+"Emin misin?",
+"Gerçekten mi?",
+"Bak üzülüyorum...",
+"🥺",
+"Kalbim kırıldı",
+"Son kez soruyorum",
+"Tamam gidiyorum..."
+];
+
+let count = 0;
+
+function moveButton(){
+
+  scale += 0.12;
+
+  yesBtn.style.transform = `scale(${scale})`;
+
+  const area = card.getBoundingClientRect();
+
+  const maxX = area.width - 120;
+  const maxY = area.height - 80;
+
+  const x = Math.random() * maxX;
+  const y = 80 + Math.random() * (maxY - 80);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  noBtn.innerText = texts[
+    Math.min(count, texts.length - 1)
+  ];
+
+  count++;
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+yesBtn.addEventListener("click", () => {
+
+  card.innerHTML = `
+  
+  <div class="success">
+
+    <div style="font-size:84px;">
+      🥰
+    </div>
+
+    <h1 style="margin-top:14px;">
+      Teşekkür ederim
+    </h1>
+
+    <p style="margin-top:12px;">
+      Seni tekrar güldürebildiğime sevindim 💕
+    </p>
+
+  </div>
+
+  `;
+
+  for(let i=0;i<45;i++){
+
+    setTimeout(()=>{
+
+      const h = document.createElement("div");
+
+      h.className = "heart";
+
+      h.innerHTML = ["💖","✨","💕","🌸","💗"][
+        Math.floor(Math.random()*5)
+      ];
+
+      h.style.left = Math.random()*100 + "vw";
+
+      h.style.animationDuration =
+      (4 + Math.random()*3) + "s";
+
+      hearts.appendChild(h);
+
+      setTimeout(()=>{
+        h.remove();
+      },7000);
+
+    },i*80);
+
+  }
+
+});
+</script>
+
+</body>
+</html>
